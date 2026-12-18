@@ -187,6 +187,18 @@ pub fn execute_command(
             Ok(gallery) => {
                 if gallery.is_empty() {
                     println!("no pictures for this selection");
+                    if let Some(dir) = command_line_arguments.directory {
+                        repository.retrieve_all_folders();
+                        let folder_map = repository.folder_map();
+                        if let Some(folder) = folder_map.get(&dir) {
+                            println!("possible subfolders for {}",folder.file_path());
+                            let sub_folders = folder_map.folders_with_parent_id(folder.id());
+                            for sub_folder in sub_folders.iter() {
+                                println!("{}", sub_folder.file_path());
+                            }
+                        }
+
+                    }
                     Ok(Status::Exit)
                 } else if command_line_arguments.names {
                     print_names(&gallery);
