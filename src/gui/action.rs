@@ -21,6 +21,7 @@ pub enum Action {
     ApplyViewSetting(ViewOption),  // change the view setting
     Cancel,                        // cancel current interaction
     CancelSelectionRange,          // cancel selection
+    CopyName,                      // copy picture name in the clipboard
     Categorize(Category),          // change the category of the selected pictures
     DeleteSelectedPicture(String), // input a yes to deleting selected picture files
     Dismiss,                       // dismiss after presentation of an information
@@ -122,6 +123,7 @@ impl From<Control> for Action {
             Control::BackFromDirectory => Action::QuitDirectory,
             Control::CancelEdition => Action::Cancel,
             Control::CancelRange => Action::CancelSelectionRange,
+            Control::CopyName => Action::CopyName,
             Control::DeletePicture => Action::EnterDeletePicture,
             Control::Down => Action::MoveTowards(Direction::Down),
             Control::PickChange => Action::PickChange,

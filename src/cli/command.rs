@@ -206,6 +206,9 @@ pub fn execute_command(
                 } else if command_line_arguments.folders {
                     print_folders(&gallery);
                     Ok(Status::Exit)
+                } else if command_line_arguments.count {
+                    println!("{}", &gallery.len());
+                    Ok(Status::Exit)
                 } else if command_line_arguments.tags {
                     print_tags(&gallery);
                     Ok(Status::Exit)

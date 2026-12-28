@@ -976,6 +976,7 @@ pub mod tests {
             select: None,
             restrict: None,
             slideshow: None,
+            count: false,
         }
     }
 

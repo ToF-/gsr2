@@ -198,6 +198,10 @@ impl Controller {
             self.categorize_action(&window),
         ));
         entries.push(Self::action_entry(
+                GioActionType::from(Action::CopyName),
+                self.copy_name(&window),
+        ));
+        entries.push(Self::action_entry(
             GioActionType::from(Action::DeleteSelectedPicture("yes".to_string())),
             self.delete_selected_picture_action(&window),
         ));
@@ -736,6 +740,20 @@ impl Controller {
                 }
             }
         )
+    }
+
+    fn copy_name(
+        &self,
+        window: &GsrApplicationWindow,
+    ) -> impl Fn(&SimpleActionGroup, &SimpleAction, Option<&Variant>) + 'static {
+        clone!(
+            #[strong (rename_to=this)]
+            self,
+            #[strong]
+            window,
+            move |_, _, _| {
+                println!("here I should copy the name of the picture on the clipboard");
+            })
     }
 
     fn delete_selected_picture_action(

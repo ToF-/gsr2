@@ -60,6 +60,7 @@ impl GsrApplication {
             (&gallery.len(), &gallery.current_picture_index())
         };
         let mut navigator = Navigator::new(*len, pictures_per_row as usize);
+
         navigator.move_towards(&Direction::Index { value: *index });
         {
             let mut view_state = self.view_state.borrow_mut();

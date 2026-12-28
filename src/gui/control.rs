@@ -12,7 +12,7 @@ pub enum Control {
     Complete,
     ConfirmEdition,
     ConfirmSelection,
-    CopyTemp,
+    CopyName,
     DeleteChar,
     DeletePicture,
     DisplayDate,
@@ -131,7 +131,7 @@ pub fn help_on_controls() -> String {
 pub fn default_controls() -> Controls {
     let mut controls: Controls = HashMap::from([
         ((String::from("colon"), Mode::View), Control::SelectCategory),
-        ((String::from("question"), Mode::View), Control::CopyTemp),
+        ((String::from("question"), Mode::View), Control::CopyName),
         (
             (String::from("Escape"), Mode::Editing),
             Control::CancelEdition,

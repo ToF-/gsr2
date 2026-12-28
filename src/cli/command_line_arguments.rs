@@ -85,6 +85,10 @@ pub struct CommandLineArguments {
     #[arg(long)]
     pub folders: bool,
 
+    /// only display picture count
+    #[arg(long)]
+    pub count: bool,
+
     /// display file structure vs database list
     #[arg(long)]
     pub structured: bool,

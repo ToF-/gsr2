@@ -45,6 +45,7 @@ impl From<Action> for GioActionType {
             A::Cancel => GAT::new("cancel", GAPT::None),
             A::CancelSelectionRange => GAT::new("cancel-selection-range", GAPT::None),
             A::Categorize(_) => GAT::new("categorize", GAPT::String),
+            A::CopyName => GAT::new("copy-name", GAPT::None),
             A::DeleteSelectedPicture(_) => GAT::new("delete-selected-picture", GAPT::String),
             A::Dismiss => GAT::new("dismiss", GAPT::None),
             A::EnterAddTag => GAT::new("enter-add-tag", GAPT::None),

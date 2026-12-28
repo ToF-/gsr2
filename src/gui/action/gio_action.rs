@@ -52,6 +52,7 @@ impl From<Action> for GioAction {
             Action::Cancel => None,
             Action::CancelSelectionRange => None,
             Action::Categorize(category_opt) => Some(GioActionParameter::from(category_opt)),
+            Action::CopyName => None,
             Action::DeleteSelectedPicture(response) => Some(GioActionParameter::from(response)),
             Action::Dismiss => None,
             Action::EnterAddTag => None,
@@ -157,6 +158,7 @@ impl From<GioAction> for Action {
             "cancel" => Action::Cancel,
             "cancel-selection-range" => Action::CancelSelectionRange,
             "categorize" => Action::Categorize(Category::from(gio_action.parameter().unwrap())),
+            "copy-name" => Action::CopyName,
             "delete-selected-picture" => {
                 Action::DeleteSelectedPicture(String::from(gio_action.parameter().unwrap()))
             }
@@ -302,6 +304,7 @@ mod tests {
         check_action_to_and_from(Action::ApplyViewSetting(ViewOption::Thumbnails));
         check_action_to_and_from(Action::CancelSelectionRange);
         check_action_to_and_from(Action::Categorize(category_from_string("foo")));
+        check_action_to_and_from(Action::CopyName);
         check_action_to_and_from(Action::DeleteSelectedPicture("yes".to_string()));
         check_action_to_and_from(Action::MoveSelectedPicture("foo".to_string()));
         check_action_to_and_from(Action::EnterAddTag);
