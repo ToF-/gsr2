@@ -200,8 +200,8 @@ impl Controller {
             self.categorize_action(&window),
         ));
         entries.push(Self::action_entry(
-                GioActionType::from(Action::CopyName),
-                self.copy_name(&window),
+            GioActionType::from(Action::CopyName),
+            self.copy_name_action(&window),
         ));
         entries.push(Self::action_entry(
             GioActionType::from(Action::DeleteSelectedPicture("yes".to_string())),
@@ -744,7 +744,7 @@ impl Controller {
         )
     }
 
-    fn copy_name(
+    fn copy_name_action(
         &self,
         window: &GsrApplicationWindow,
     ) -> impl Fn(&SimpleActionGroup, &SimpleAction, Option<&Variant>) + 'static {
@@ -759,15 +759,14 @@ impl Controller {
                     let mut names: Vec<String> = Vec::new();
                     for index in indices {
                         names.push(view_state.gallery().picture(index).file_path());
-                    };
+                    }
                     let text = names.join("\n");
-                    let mut clipboard = Clipboard::new()
-                        .expect("can't create clipboard");
-                    clipboard.set_text(&text)
-                        .expect("can't set clipboard text");
+                    let mut clipboard = Clipboard::new().expect("can't create clipboard");
+                    clipboard.set_text(&text).expect("can't set clipboard text");
                     println!("copied to clipboard:\n{}", text);
-            })
-            })
+                })
+            }
+        )
     }
 
     fn delete_selected_picture_action(
@@ -1161,13 +1160,13 @@ impl Controller {
                                     view_state
                                         .navigator_mut()
                                         .move_towards(&Direction::Index { value: position });
+                                    let binding = view_state.gallery_rc();
+                                    let mut gallery = binding.borrow_mut();
+                                    gallery.set_current_picture_index_cell(position);
                                 }
                             });
                             window.refresh_view();
                             window.refresh_title();
-                            this.with_view_state(|view_state| {
-                                println!("{}", view_state.gallery().current_picture_index());
-                            })
                         }
                     };
                 }
@@ -1192,6 +1191,9 @@ impl Controller {
                         view_state
                             .navigator_mut()
                             .move_towards(&Direction::Index { value: position });
+                        let binding = view_state.gallery_rc();
+                        let mut gallery = binding.borrow_mut();
+                        gallery.set_current_picture_index_cell(position);
                     };
                 });
                 window.refresh_view();

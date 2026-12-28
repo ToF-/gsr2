@@ -1,4 +1,3 @@
-use crate::model::folder::Folder;
 use crate::cli::command::Command;
 use crate::cli::command_line_arguments::CommandLineArguments;
 use crate::env::configuration::CONFIGURATION;
@@ -20,6 +19,7 @@ use crate::file::picture_file::delete_picture_files;
 use crate::file::picture_file::get_all_picture_file_paths;
 use crate::file::picture_file::get_picture_file_path;
 use crate::model::catalog::Catalog;
+use crate::model::folder::Folder;
 use crate::model::folder_map::FolderMap;
 use crate::model::gallery::Gallery;
 use crate::model::id_dispenser::FolderId;
@@ -360,18 +360,18 @@ impl Repository {
             if let Some(folder) = folder_opt {
                 println!("folder: {}", file_path_as_retrieved(&folder.file_path()));
                 self.retrieve_all_labels().and_then(|_| {
-                        let folder_id_opt = if self.command_line_arguments.structured
-                            || self.command_line_arguments.directory.is_some()
-                        {
-                            Some(folder.id())
-                        } else {
-                            None
-                        };
-                        self.retrieve_all_pictures(
-                            &self.command_line_arguments.clone(),
-                            predicate_opt,
-                            folder_id_opt,
-                        )
+                    let folder_id_opt = if self.command_line_arguments.structured
+                        || self.command_line_arguments.directory.is_some()
+                    {
+                        Some(folder.id())
+                    } else {
+                        None
+                    };
+                    self.retrieve_all_pictures(
+                        &self.command_line_arguments.clone(),
+                        predicate_opt,
+                        folder_id_opt,
+                    )
                 })
             } else {
                 Err(IOError::other(format!(
@@ -709,26 +709,23 @@ impl Repository {
             },
         };
         match result {
-            Ok(_) => {
-                self.retrieve_all_parent_dirs()
-                    .and_then(|parent_dirs| {
-                        if !parent_dirs.is_empty() {
-                            println!("----- directories:{} -----", parent_dirs.len());
-                            let mut dirs: Vec<String> = vec![];
-                            for dir in parent_dirs.keys() {
-                                dirs.push(dir.to_string());
-                            }
-                            dirs.sort();
-                            for dir in dirs {
-                                let counts = parent_dirs.get(&dir).unwrap();
-                                let count = counts.0;
-                                let covers = counts.1;
-                                println!("{}:  {}({})", dir, count, covers)
-                            }
-                        };
-                        Ok(())
-                    })
-            },
+            Ok(_) => self.retrieve_all_parent_dirs().and_then(|parent_dirs| {
+                if !parent_dirs.is_empty() {
+                    println!("----- directories:{} -----", parent_dirs.len());
+                    let mut dirs: Vec<String> = vec![];
+                    for dir in parent_dirs.keys() {
+                        dirs.push(dir.to_string());
+                    }
+                    dirs.sort();
+                    for dir in dirs {
+                        let counts = parent_dirs.get(&dir).unwrap();
+                        let count = counts.0;
+                        let covers = counts.1;
+                        println!("{}:  {}({})", dir, count, covers)
+                    }
+                };
+                Ok(())
+            }),
             Err(e) => Err(e),
         }
     }

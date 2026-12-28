@@ -283,8 +283,7 @@ impl GsrApplicationWindow {
         self.refresh_view()
     }
 
-     pub fn refresh_view(&self) {
-
+    pub fn refresh_view(&self) {
         if self.with_view_state(|view_state| view_state.gallery().is_empty()) {
             return;
         };
