@@ -1,3 +1,5 @@
+use arboard::Clipboard;
+
 use crate::cli::command_line_arguments::CommandLineArguments;
 use crate::env::configuration::CONFIGURATION;
 use crate::env::configuration::Configuration;
@@ -752,7 +754,19 @@ impl Controller {
             #[strong]
             window,
             move |_, _, _| {
-                println!("here I should copy the name of the picture on the clipboard");
+                this.with_view_state(|view_state| {
+                    let indices = view_state.selected_indices();
+                    let mut names: Vec<String> = Vec::new();
+                    for index in indices {
+                        names.push(view_state.gallery().picture(index).file_path());
+                    };
+                    let text = names.join("\n");
+                    let mut clipboard = Clipboard::new()
+                        .expect("can't create clipboard");
+                    clipboard.set_text(&text)
+                        .expect("can't set clipboard text");
+                    println!("copied to clipboard:\n{}", text);
+            })
             })
     }
 
