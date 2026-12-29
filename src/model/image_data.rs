@@ -38,6 +38,7 @@ pub struct ImageData {
     pub cover: Cover,
     pub tags: Tags,
     pub score: u32,
+    pub number: u32,
     pub category_name: Option<String>,
     pub folder: Option<usize>,
     pub folder_first_file_path: Option<String>,
@@ -54,6 +55,7 @@ impl ImageData {
             cover: None,
             tags: HashSet::new(),
             score: 0,
+            number: 0,
             category_name: None,
             folder: None,
             folder_first_file_path: None,
@@ -69,6 +71,7 @@ impl ImageData {
             cover: None,
             tags: HashSet::new(),
             score: 0,
+            number: 0,
             category_name: None,
             folder: None,
             folder_first_file_path: None,
@@ -85,6 +88,7 @@ impl ImageData {
             cover: None,
             tags: HashSet::new(),
             score: 0,
+            number: 0,
             category_name: None,
             folder: None,
             folder_first_file_path: None,
@@ -141,6 +145,14 @@ impl ImageData {
 
     pub fn increment_score(&mut self, score: u32) {
         self.score += score
+    }
+
+    pub fn number(&self) -> u32 {
+        self.number
+    }
+
+    pub fn set_number(&mut self, number: u32) {
+        self.number = number
     }
 
     pub fn set_cover_off(&mut self) {

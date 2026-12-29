@@ -1,14 +1,14 @@
 UPDATE Picture
-    SET Label = 'nine-colors', Rank = 0, Cover = false WHERE FilePath like '%nine_colors.png';
+    SET Label = 'nine-colors', Rank = 0, Cover = false, Number = 4 WHERE FilePath like '%nine_colors.png';
 
 UPDATE Picture
-    SET Label = 'white_square', Rank = 2, Cover = false WHERE FilePath like '%white_square.png';
+    SET Label = 'white_square', Rank = 2, Cover = false, Number = 3 WHERE FilePath like '%white_square.png';
 
 UPDATE Picture
-    SET Label = 'large_picture', Rank = 4, Cover = false WHERE FilePath like '%large_picture.png';
+    SET Label = 'large_picture', Rank = 4, Cover = false, Number = 2 WHERE FilePath like '%large_picture.png';
 
 UPDATE Picture
-    SET Label = 'dot', Rank = 4, Cover = true WHERE FilePath like '%single_dot.png';
+    SET Label = 'dot', Rank = 4, Cover = true, Number = 1 WHERE FilePath like '%single_dot.png';
 
 DELETE FROM Tag;
 

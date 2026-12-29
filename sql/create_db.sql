@@ -8,6 +8,7 @@ CREATE TABLE IF NOT EXISTS Picture (
     ColorCount INTEGER,
     Cover BOOLEAN,
     Score INTEGER NOT NULL DEFAULT 0,
+    Number INTEGER NOT NULL DEFAULT 0,
     Category TEXT,
     FolderId INTEGER NOT NULL DEFAULT 0);
 

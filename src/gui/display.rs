@@ -157,6 +157,13 @@ fn size_display(view_state: &ViewState) -> String {
         String::from("")
     }
 }
+
+fn number_display(picture: &Picture) -> String {
+    match picture.image_data() {
+        None => String::from(""),
+        Some(data) => format!("#{}", data.number()),
+    }
+}
 fn category_display(picture: &Picture) -> String {
     match picture.image_data() {
         None => String::from(""),
@@ -232,7 +239,8 @@ pub fn title_display(view_state: &ViewState) -> String {
     let date = date_display(view_state);
     let size = size_display(view_state);
     let view = view_mode_display(view_state);
+    let number = number_display(&picture);
     format!(
-        "{select}{pattern}{covers_only} {folder} #{position} {page} {sel_count} {order}                     {cover} {name} {label} {rank} {category} {tags} {date} {size} {view}{small} "
+        "{select}{pattern}{covers_only} {folder} #{position} {page} {sel_count} {order}                     {cover} {name} {label} {rank} {category} {tags} {date} {size} {view}{small} {number}"
     )
 }

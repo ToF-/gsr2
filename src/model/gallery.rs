@@ -317,6 +317,15 @@ impl Gallery {
                     )
                 })
             }),
+            Order::Number => self.pictures.sort_by_key(|picture| {
+                picture.image_data().map(|image_data| {
+                    (
+                        !picture.selected(&tag_selection_criteria),
+                        picture.folder(),
+                        image_data.number(),
+                    )
+                })
+            }),
             Order::Random => self.pictures.shuffle(&mut rng()),
         };
         self.finder = Finder::new(self.pictures.clone());

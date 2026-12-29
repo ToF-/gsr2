@@ -48,13 +48,13 @@ pub fn view_menu() -> KeyInput {
 
 pub fn order_menu() -> KeyInput {
     KeyInput::new(
-        "Enter a sorting criteria: c(A)tegory (C)olors (D)ate (L)abel (M)ost views (N)ame (P)alette c(O)ver (R)andom (S)ize (V)alue ",
+        "Enter a sorting criteria: c(A)tegory (C)olors (D)ate (L)abel (M)ost views (N)ame n(U)mber (P)alette c(O)ver (R)andom (S)ize (V)alue ",
         None,
         KeyInputMode::Menu,
         |_, ch| {
             matches!(
                 ch,
-                'a' | 'c' | 'd' | 'l' | 'm' | 'n' | 'p' | 'o' | 'r' | 's' | 'v'
+                'a' | 'c' | 'd' | 'l' | 'm' | 'n' | 'u' | 'p' | 'o' | 'r' | 's' | 'v'
             )
         },
         |_, ch| {
@@ -65,6 +65,7 @@ pub fn order_menu() -> KeyInput {
                 'd' => Order::Date,
                 'l' => Order::Label,
                 'n' => Order::Name,
+                'u' => Order::Number,
                 'p' => Order::Palette,
                 'r' => Order::Random,
                 'm' => Order::Score,

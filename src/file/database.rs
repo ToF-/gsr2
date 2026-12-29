@@ -24,7 +24,7 @@ use std::io::Result as IOResult;
 use std::path::PathBuf;
 use std::rc::Rc;
 
-const PICTURE_COLUMNS: &str = " FilePath,  Label,  FileSize,  ModifiedTime, Rank,  Sample,  ColorCount,  Cover,  Score,  Category, FolderId ";
+const PICTURE_COLUMNS: &str = " FilePath,  Label,  FileSize,  ModifiedTime, Rank,  Sample,  ColorCount,  Cover,  Score,  Number, Category, FolderId ";
 
 const PARENT_DIR_CLAUSE: &str = " FilePath GLOB ?1 || '/*' AND FilePath NOT GLOB ?1 || '/*/*' ";
 
@@ -59,13 +59,13 @@ const INSERT_CATALOG: &str = "INSERT INTO Catalog(Sexp) VALUES (?1);";
 
 const INSERT_OR_UPDATE_FOLDER: &str = "INSERT INTO Folder(FolderId, FilePath, ParentId, PictureCount, FirstFilePath) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT(FilePath) DO UPDATE SET PictureCount = ?4 ;";
 
-const INSERT_PICTURE: &str = "INSERT INTO Picture ( FilePath, Label, FileSize, ModifiedTime, Rank, Sample, ColorCount, Cover, Score, Category) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10);";
+const INSERT_PICTURE: &str = "INSERT INTO Picture ( FilePath, Label, FileSize, ModifiedTime, Rank, Sample, ColorCount, Cover, Score, Number, Category) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11);";
 
 const INSERT_TAG: &str = "INSERT INTO Tag( FilePath, Label ) VALUES (?1, ?2);";
 
 const INSERT_MARK: &str = "INSERT INTO Mark (Letter, FilePath) VALUES(?1, ?2) ON CONFLICT(Letter) DO UPDATE SET FilePath = excluded.FilePath;";
 
-const UPDATE_PICTURE: &str = "UPDATE Picture SET Label = ?2, FileSize = ?3, ModifiedTime = ?4, Rank = ?5, Sample = ?6, ColorCount =?7, Cover = ?8, Score = ?9, Category = ?10 WHERE FilePath = ?1;";
+const UPDATE_PICTURE: &str = "UPDATE Picture SET Label = ?2, FileSize = ?3, ModifiedTime = ?4, Rank = ?5, Sample = ?6, ColorCount =?7, Cover = ?8, Score = ?9, Number = ?10, Category = ?11 WHERE FilePath = ?1;";
 
 const UPDATE_FOLDER_ID_FOR_PICTURE: &str = "UPDATE Picture SET FolderId = ?2 WHERE FilePath = ?1;";
 
@@ -223,6 +223,7 @@ impl Database {
                 image_data.palette.count(),
                 cover_to_bool(image_data.cover),
                 image_data.score,
+                image_data.number,
                 image_data.category_name,
             ],
         ))
@@ -677,6 +678,7 @@ impl Database {
                         image_data.palette.count(),
                         cover_to_bool(image_data.cover()),
                         image_data.score,
+                        image_data.number,
                         image_data.category_name,
                     ],
                 )
@@ -719,7 +721,8 @@ impl Database {
         let color_count: usize = row.get(6).expect("can't get column ColorCount");
         let cover = row.get(7).expect("can't get column Cover");
         let score = row.get(8).expect("can't get column Score");
-        let category_name: Option<String> = row.get(9).expect("can't get column Category");
+        let number: u32 = row.get(9).expect("can't get column Number");
+        let category_name: Option<String> = row.get(10).expect("can't get column Category");
         let folder = None;
         let folder_first_file_path = None;
         let mut picture = Picture::new_with_label(&file_path_as_retrieved, &label);
@@ -734,6 +737,7 @@ impl Database {
             tags: HashSet::new(),
             cover: bool_to_cover(cover),
             score,
+            number,
             category_name,
             folder,
             folder_first_file_path,

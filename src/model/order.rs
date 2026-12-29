@@ -15,6 +15,7 @@ pub enum Order {
     Score = 8,
     Size = 9,
     Value = 10,
+    Number = 11,
 }
 
 impl From<i32> for Order {
@@ -31,6 +32,7 @@ impl From<i32> for Order {
             8 => Order::Score,
             9 => Order::Size,
             10 => Order::Value,
+            11 => Order::Number,
             _ => todo!(),
         }
     }
@@ -49,6 +51,7 @@ pub fn from(s: &str) -> Option<Order> {
         "r" => Some(Order::Random),
         "s" => Some(Order::Size),
         "v" => Some(Order::Value),
+        "u" => Some(Order::Number),
         _ => None,
     }
 }
@@ -69,6 +72,7 @@ impl clap::ValueEnum for Order {
             Order::Name,
             Order::Random,
             Order::Score,
+            Order::Number,
             Order::Size,
             Order::Value,
             Order::Palette,
@@ -86,6 +90,7 @@ impl clap::ValueEnum for Order {
             Order::Random => PossibleValue::new("Random"),
             Order::Value => PossibleValue::new("Value"),
             Order::Score => PossibleValue::new("Score"),
+            Order::Number => PossibleValue::new("Number"),
             Order::Size => PossibleValue::new("Size"),
             Order::Palette => PossibleValue::new("Palette"),
             Order::Label => PossibleValue::new("Label"),
