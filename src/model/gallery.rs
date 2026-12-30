@@ -122,6 +122,16 @@ impl Gallery {
         folders
     }
 
+    pub fn within_folder(&self) -> bool {
+        let parent_dir = parent_directory(&self.current_picture().file_path());
+        for picture in self.pictures() {
+            if parent_directory(&picture.file_path()) != parent_dir {
+                return false
+            }
+        };
+        true
+    }
+
     pub fn folders(&self) -> Vec<(String, usize)> {
         self.folders_map()
             .iter()

@@ -1006,9 +1006,15 @@ impl Controller {
         window: &GsrApplicationWindow,
     ) -> impl Fn(&SimpleActionGroup, &SimpleAction, Option<&Variant>) + 'static {
         clone!(
+            #[strong (rename_to=this)]
+            self,
             #[strong]
             window,
             move |_, _, _| {
+                let within_folder = this.with_view_state(|view_state| {
+                    view_state.gallery().within_folder()
+                });
+                if within_folder {
                 let gsr_entry_window = GsrEntryWindow::new_with(
                     &window,
                     &window.gsr_application().shared_controller(),
@@ -1017,6 +1023,10 @@ impl Controller {
                 );
                 window.dismiss();
                 window.begin_entry(gsr_entry_window);
+                } else {
+                    window.dismiss();
+                    window.present_information("numbering can only be done inside a folder");
+                }
             }
         )
     }
