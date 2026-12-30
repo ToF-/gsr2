@@ -48,13 +48,13 @@ pub fn view_menu() -> KeyInput {
 
 pub fn order_menu() -> KeyInput {
     KeyInput::new(
-        "Enter a sorting criteria: c(A)tegory (C)olors (D)ate (L)abel (M)ost views (N)ame n(U)mber (P)alette c(O)ver (R)andom (S)ize (V)alue ",
+        "Enter a sorting criteria: c(A)tegory (C)olors (D)ate (L)abel (M)ost views (N)ame num(B)er (P)alette c(O)ver (R)andom (S)ize (V)alue ",
         None,
         KeyInputMode::Menu,
         |_, ch| {
             matches!(
                 ch,
-                'a' | 'c' | 'd' | 'l' | 'm' | 'n' | 'u' | 'p' | 'o' | 'r' | 's' | 'v'
+                'a' | 'c' | 'd' | 'l' | 'm' | 'n' | 'b' | 'p' | 'o' | 'r' | 's' | 'v'
             )
         },
         |_, ch| {
@@ -65,7 +65,7 @@ pub fn order_menu() -> KeyInput {
                 'd' => Order::Date,
                 'l' => Order::Label,
                 'n' => Order::Name,
-                'u' => Order::Number,
+                'b' => Order::Number,
                 'p' => Order::Palette,
                 'r' => Order::Random,
                 'm' => Order::Score,
@@ -86,10 +86,10 @@ pub fn order_menu() -> KeyInput {
 
 pub fn change_menu() -> KeyInput {
     KeyInput::new(
-        "Enter what to change: c(A)talog (C)ategory (L)abel (N)ame (R)emove (T)ag (U)nlabel co(V)er on",
+        "Enter what to change: c(A)talog num(B)er (C)ategory (L)abel (N)ame (R)emove (T)ag (U)nlabel co(V)er on",
         None,
         KeyInputMode::Menu,
-        |_, ch| matches!(ch, 'a' | 'c' | 'l' | 'n' | 'r' | 't' | 'u' | 'v'),
+        |_, ch| matches!(ch, 'a' | 'b' | 'c' | 'l' | 'n' | 'r' | 't' | 'u' | 'v'),
         |_, ch| {
             let change = match ch {
                 't' => Change::AddTag,
@@ -99,6 +99,7 @@ pub fn change_menu() -> KeyInput {
                 'l' => Change::Label,
                 'n' => Change::Name,
                 'r' => Change::RemoveTag,
+                'b' => Change::Number,
                 'u' => Change::Unlabel,
                 _ => todo!(),
             };
@@ -117,6 +118,7 @@ pub fn change_menu() -> KeyInput {
                 Change::Name => Action::EnterRename,
                 Change::RemoveTag => Action::EnterRemoveTag,
                 Change::Unlabel => Action::Unlabel,
+                Change::Number => Action::EnterNumber,
                 _ => Action::Nothing,
             }
         },

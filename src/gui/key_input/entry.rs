@@ -69,6 +69,21 @@ pub fn add_new_category() -> KeyInput {
     )
 }
 
+pub fn number_entry() -> KeyInput {
+    KeyInput::new(
+        "Enter a number for the selected picture(s)",
+        None,
+        KeyInputMode::Entry,
+        |_, ch| matches!(ch, '0'..='9'),
+        |s, ch| {
+            let mut input = s;
+            input.push(ch);
+            input
+        },
+        move |s: String|  Action::Number(s.parse().unwrap()),
+    )
+}
+
 pub fn remove_tags_entry(completion_tags: Tags) -> KeyInput {
     KeyInput::new(
         "Enter new tags to remove",

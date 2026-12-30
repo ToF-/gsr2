@@ -217,6 +217,11 @@ impl Picture {
         self.set_image_data(new_image_data);
     }
 
+    pub fn set_number(&mut self, number: u32) {
+        let mut new_image_data = self.image_data().unwrap_or_default();
+        new_image_data.set_number(number);
+        self.set_image_data(new_image_data);
+    }
     pub fn set_rank(&mut self, rank: Rank) {
         let mut new_image_data = self.image_data().unwrap_or_default();
         new_image_data.set_rank(rank);

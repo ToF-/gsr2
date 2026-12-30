@@ -1,5 +1,4 @@
 use arboard::Clipboard;
-
 use crate::cli::command_line_arguments::CommandLineArguments;
 use crate::env::configuration::CONFIGURATION;
 use crate::env::configuration::Configuration;
@@ -23,6 +22,7 @@ use crate::gui::key_input::entry::extraction_file_name_entry;
 use crate::gui::key_input::entry::find_criteria_entry;
 use crate::gui::key_input::entry::jump_entry;
 use crate::gui::key_input::entry::label_change_entry;
+use crate::gui::key_input::entry::number_entry;
 use crate::gui::key_input::entry::remove_tags_entry;
 use crate::gui::key_input::entry::rename_entry;
 use crate::gui::key_input::entry::select_criteria_entry;
@@ -240,6 +240,10 @@ impl Controller {
             self.enter_new_category_action(&window),
         ));
         entries.push(Self::action_entry(
+                GioActionType::from(Action::EnterNumber),
+                self.enter_number_action(&window),
+        ));
+        entries.push(Self::action_entry(
             GioActionType::from(Action::EnterRemoveTag),
             self.enter_remove_tag_action(&window),
         ));
@@ -302,6 +306,10 @@ impl Controller {
         entries.push(Self::action_entry(
             GioActionType::from(Action::NextSlide),
             self.next_slide_action(&window),
+        ));
+        entries.push(Self::action_entry(
+                GioActionType::from(Action::Number(4807)),
+                self.number_action(&window),
         ));
         entries.push(Self::action_entry(
             GioActionType::from(Action::PickCatalogChange),
@@ -993,6 +1001,26 @@ impl Controller {
         )
     }
 
+    fn enter_number_action(
+        &self,
+        window: &GsrApplicationWindow,
+    ) -> impl Fn(&SimpleActionGroup, &SimpleAction, Option<&Variant>) + 'static {
+        clone!(
+            #[strong]
+            window,
+            move |_, _, _| {
+                let gsr_entry_window = GsrEntryWindow::new_with(
+                    &window,
+                    &window.gsr_application().shared_controller(),
+                    number_entry(),
+                    None,
+                );
+                window.dismiss();
+                window.begin_entry(gsr_entry_window);
+            }
+        )
+    }
+
     fn enter_rename_action(
         &self,
         window: &GsrApplicationWindow,
@@ -1533,6 +1561,35 @@ impl Controller {
             window,
             move |_, _, _| window.move_next_slide()
         )
+    }
+
+    fn number_action(
+        &self,
+        window: &GsrApplicationWindow,
+    ) -> impl Fn(&SimpleActionGroup, &SimpleAction, Option<&Variant>) + 'static {
+        clone!(
+            #[strong (rename_to=this)]
+            self,
+            #[strong]
+            window,
+            move |_group: &SimpleActionGroup, object: &SimpleAction, variant: Option<&Variant>| {
+                if let Action::Number(number) =
+                    Action::from(GioAction::from((object, variant)))
+                {
+                    let indices = this.with_view_state(|view_state| view_state.selected_indices());
+                    this.with_repository(|repository| {
+                        match repository.modify_pictures_at_indices(&indices, |picture| {
+                            picture.set_number(number)
+                        }) {
+                            Ok(_) => {}
+                            Err(e) => eprintln!("{}", e),
+                        }
+                    });
+                    window.dismiss();
+                    window.deselect_pictures();
+                    this.set_last_action(&Action::Number(number));
+                }
+            })
     }
 
     fn pick_catalog_change_action(

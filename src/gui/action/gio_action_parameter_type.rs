@@ -12,6 +12,7 @@ pub enum GioActionParameterType {
     String,
     StringPair,
     Usize,
+    UInt32,
 }
 
 pub type GAPT = GioActionParameterType;
@@ -37,6 +38,7 @@ impl GioActionParameterType {
                 Some(STRING_PAIR.get_or_init(|| Box::leak(VariantTy::new("(ss)").unwrap().into())))
             }
             GioActionParameterType::Usize => Some(VariantTy::UINT64),
+            GioActionParameterType::UInt32 => Some(VariantTy::UINT32),
         }
     }
 }

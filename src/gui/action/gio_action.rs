@@ -63,6 +63,7 @@ impl From<Action> for GioAction {
             Action::EnterJump => None,
             Action::EnterLabel => None,
             Action::EnterNewCategory => None,
+            Action::EnterNumber => None,
             Action::EnterRemoveTag => None,
             Action::EnterRename => None,
             Action::ExtractFileNames(name) => Some(GioActionParameter::from(name)),
@@ -85,6 +86,7 @@ impl From<Action> for GioAction {
             Action::MoveTowards(direction) => Some(GioActionParameter::from(direction)),
             Action::NextSlide => None,
             Action::Nothing => None,
+            Action::Number(n) => Some(GioActionParameter::from(n)),
             Action::PickCatalogChange => None,
             Action::PickChange => None,
             Action::PickFindOption => None,
@@ -202,6 +204,7 @@ impl From<GioAction> for Action {
             "move-file" => Action::MoveFile,
             "move-towards" => Action::MoveTowards(Direction::from(gio_action.parameter().unwrap())),
             "nothing" => Action::Nothing,
+            "number" => Action::Number(u32::from(gio_action.parameter().unwrap())),
             "pick-catalog-change" => Action::PickCatalogChange,
             "pick-change" => Action::PickChange,
             "pick-find-option" => Action::PickFindOption,
@@ -328,6 +331,7 @@ mod tests {
         check_action_to_and_from(Action::MoveTowards(Direction::Down));
         check_action_to_and_from(Action::MoveTowards(Direction::NextPage));
         check_action_to_and_from(Action::Nothing);
+        check_action_to_and_from(Action::Number(42));
         check_action_to_and_from(Action::PickChange);
         check_action_to_and_from(Action::PickOrderSetting);
         check_action_to_and_from(Action::PickViewOption);

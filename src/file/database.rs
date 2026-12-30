@@ -1008,6 +1008,7 @@ pub mod tests {
             modified_time: picture_file_data.1,
             rank: Rank::ThreeStars,
             score: 0,
+            number: 0,
             palette: Palette::new(
                 [
                     Color { r: 4, g: 4, b: 4 },

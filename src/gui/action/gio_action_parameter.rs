@@ -34,6 +34,13 @@ impl From<usize> for GioActionParameter {
     }
 }
 
+impl From<u32> for GioActionParameter {
+    fn from(n: u32) -> Self {
+        Self {
+            variant: (n as u32).to_variant(),
+        }
+    }
+}
 impl From<GioActionParameter> for usize {
     fn from(gio_action_parameter: GioActionParameter) -> Self {
         gio_action_parameter.variant().get::<u64>().unwrap() as usize
@@ -65,6 +72,12 @@ impl From<i32> for GioActionParameter {
 impl From<GioActionParameter> for i32 {
     fn from(gio_action_parameter: GioActionParameter) -> Self {
         gio_action_parameter.variant().get::<i32>().unwrap()
+    }
+}
+
+impl From<GioActionParameter> for u32 {
+    fn from(gio_action_parameter: GioActionParameter) -> Self {
+        gio_action_parameter.variant().get::<u32>().unwrap()
     }
 }
 

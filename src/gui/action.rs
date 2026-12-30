@@ -33,6 +33,7 @@ pub enum Action {
     EnterJump,                     // interactively select a picture number to jump to
     EnterLabel,                    // enter label to apply to the selected pictures
     EnterNewCategory,              // enter new category to add to the catalog
+    EnterNumber,                   // interactively enter number
     EnterRemoveTag,                // enter tag(s) to remove from the selected pictures
     EnterRename,                   // enter new name for selected picture
     EnterSelect(Find),             // interactively enter criteria for selecting
@@ -53,6 +54,7 @@ pub enum Action {
     MoveTowards(Direction),        // move to a direction
     NextSlide,                     // move to next page in slideshow mode
     Nothing,                       // do nothing (test)
+    Number(u32),                   // assign a number to the selected pictures
     PickCatalogChange,             // interactively select what catalog change to make
     PickChange,                    // interactively select what change to make
     PickFindOption,                // interactively select what find to make
@@ -109,6 +111,7 @@ impl Action {
                 | Action::Rank(_)
                 | Action::RemoveTag(_)
                 | Action::Unlabel
+                | Action::Number(_)
         )
     }
 

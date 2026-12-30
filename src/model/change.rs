@@ -16,6 +16,7 @@ pub enum Change {
     RemoveCategory = 8,
     RemoveTag = 9,
     Unlabel = 10,
+    Number = 11,
 }
 
 impl From<i32> for Change {
@@ -32,6 +33,7 @@ impl From<i32> for Change {
             8 => Change::RemoveCategory,
             9 => Change::RemoveTag,
             10 => Change::Unlabel,
+            11 => Change::Number,
             _ => todo!(),
         }
     }
@@ -53,6 +55,7 @@ impl FromStr for Change {
             "RemoveCategory" => Ok(Change::RemoveCategory),
             "RemoveTag" => Ok(Change::RemoveTag),
             "Unlabel" => Ok(Change::Unlabel),
+            "Number" => Ok(Change::Number),
 
             _ => Err(format!("unknown change: {s}")),
         }
