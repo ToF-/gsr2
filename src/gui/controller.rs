@@ -308,7 +308,7 @@ impl Controller {
             self.next_slide_action(&window),
         ));
         entries.push(Self::action_entry(
-                GioActionType::from(Action::Number(4807)),
+                GioActionType::from(Action::Number(4807, 1)),
                 self.number_action(&window),
         ));
         entries.push(Self::action_entry(
@@ -1573,13 +1573,15 @@ impl Controller {
             #[strong]
             window,
             move |_group: &SimpleActionGroup, object: &SimpleAction, variant: Option<&Variant>| {
-                if let Action::Number(number) =
+                if let Action::Number(initial, increment) =
                     Action::from(GioAction::from((object, variant)))
                 {
                     let indices = this.with_view_state(|view_state| view_state.selected_indices());
+                    let mut number = initial;
                     this.with_repository(|repository| {
                         match repository.modify_pictures_at_indices(&indices, |picture| {
-                            picture.set_number(number)
+                            picture.set_number(number);
+                            number += increment;
                         }) {
                             Ok(_) => {}
                             Err(e) => eprintln!("{}", e),
@@ -1587,7 +1589,7 @@ impl Controller {
                     });
                     window.dismiss();
                     window.deselect_pictures();
-                    this.set_last_action(&Action::Number(number));
+                    this.set_last_action(&Action::Number(initial, increment));
                 }
             })
     }

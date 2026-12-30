@@ -135,9 +135,23 @@ impl From<(i32, i32)> for GioActionParameter {
     }
 }
 
+impl From<(u32, u32)> for GioActionParameter {
+    fn from(pair: (u32, u32)) -> Self {
+        Self {
+            variant: (pair.0, pair.1).to_variant(),
+        }
+    }
+}
+
 impl From<GioActionParameter> for (i32, i32) {
     fn from(gio_action_parameter: GioActionParameter) -> Self {
         gio_action_parameter.variant().get::<(i32, i32)>().unwrap()
+    }
+}
+
+impl From<GioActionParameter> for (u32, u32) {
+    fn from(gio_action_parameter: GioActionParameter) -> Self {
+        gio_action_parameter.variant().get::<(u32, u32)>().unwrap()
     }
 }
 

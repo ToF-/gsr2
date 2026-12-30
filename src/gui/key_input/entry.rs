@@ -71,16 +71,29 @@ pub fn add_new_category() -> KeyInput {
 
 pub fn number_entry() -> KeyInput {
     KeyInput::new(
-        "Enter a number for the selected picture(s)",
+        "Enter an initial number and increment for the selected picture(s)",
         None,
         KeyInputMode::Entry,
-        |_, ch| matches!(ch, '0'..='9'),
+        |_, ch| matches!(ch, '0'..='9' | ' ' ),
         |s, ch| {
             let mut input = s;
             input.push(ch);
             input
         },
-        move |s: String|  Action::Number(s.parse().unwrap()),
+        move |s: String|  {
+            let mut initial: u32 = 0;
+            let mut increment: u32 = 1;
+            let mut parts = s.split_whitespace();
+            if let Some(part) = parts.next() 
+                && let Ok(n) = part.parse() {
+                initial = n
+            };
+            if let Some(part) = parts.next() 
+                && let Ok(n) = part.parse() {
+                increment = n
+            };
+            Action::Number(initial, increment)
+        },
     )
 }
 

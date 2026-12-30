@@ -54,7 +54,7 @@ pub enum Action {
     MoveTowards(Direction),        // move to a direction
     NextSlide,                     // move to next page in slideshow mode
     Nothing,                       // do nothing (test)
-    Number(u32),                   // assign a number to the selected pictures
+    Number(u32,u32),               // assign a number to the selected pictures, with increment
     PickCatalogChange,             // interactively select what catalog change to make
     PickChange,                    // interactively select what change to make
     PickFindOption,                // interactively select what find to make
@@ -111,7 +111,7 @@ impl Action {
                 | Action::Rank(_)
                 | Action::RemoveTag(_)
                 | Action::Unlabel
-                | Action::Number(_)
+                | Action::Number(_, _)
         )
     }
 

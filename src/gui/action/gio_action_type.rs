@@ -77,7 +77,7 @@ impl From<Action> for GioActionType {
             A::MoveTowards(_) => GAT::new("move-towards", GAPT::Int32),
             A::Nothing => GAT::new("nothing", GAPT::None),
             A::NextSlide => GAT::new("next-slide", GAPT::None),
-            A::Number(_) => GAT::new("number", GAPT::UInt32),
+            A::Number(_, _) => GAT::new("number", GAPT::UInt32Pair),
             A::PickCatalogChange => GAT::new("pick-catalog-change", GAPT::None),
             A::PickChange => GAT::new("pick-change", GAPT::None),
             A::PickFindOption => GAT::new("pick-find-option", GAPT::None),

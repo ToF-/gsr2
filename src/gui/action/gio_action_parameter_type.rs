@@ -13,6 +13,7 @@ pub enum GioActionParameterType {
     StringPair,
     Usize,
     UInt32,
+    UInt32Pair,
 }
 
 pub type GAPT = GioActionParameterType;
@@ -26,6 +27,10 @@ impl GioActionParameterType {
             GioActionParameterType::Int32Pair => {
                 static INT32_PAIR: OnceLock<&'static VariantTy> = OnceLock::new();
                 Some(INT32_PAIR.get_or_init(|| Box::leak(VariantTy::new("(ii)").unwrap().into())))
+            }
+            GioActionParameterType::UInt32Pair => {
+                static UINT32_PAIR: OnceLock<&'static VariantTy> = OnceLock::new();
+                Some(UINT32_PAIR.get_or_init(|| Box::leak(VariantTy::new("(uu)").unwrap().into())))
             }
             GioActionParameterType::Int32String => {
                 static INT32_STRING: OnceLock<&'static VariantTy> = OnceLock::new();
