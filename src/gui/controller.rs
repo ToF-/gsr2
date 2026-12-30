@@ -1,4 +1,3 @@
-use arboard::Clipboard;
 use crate::cli::command_line_arguments::CommandLineArguments;
 use crate::env::configuration::CONFIGURATION;
 use crate::env::configuration::Configuration;
@@ -52,6 +51,7 @@ use crate::model::repository::Repository;
 use crate::model::shared::Shared;
 use crate::model::tags::tags_from_str;
 use crate::model::view_option::ViewOption;
+use arboard::Clipboard;
 use gtk::gio::ActionEntry;
 use gtk::gio::SimpleAction;
 use gtk::gio::SimpleActionGroup;
@@ -240,8 +240,8 @@ impl Controller {
             self.enter_new_category_action(&window),
         ));
         entries.push(Self::action_entry(
-                GioActionType::from(Action::EnterNumber),
-                self.enter_number_action(&window),
+            GioActionType::from(Action::EnterNumber),
+            self.enter_number_action(&window),
         ));
         entries.push(Self::action_entry(
             GioActionType::from(Action::EnterRemoveTag),
@@ -308,8 +308,8 @@ impl Controller {
             self.next_slide_action(&window),
         ));
         entries.push(Self::action_entry(
-                GioActionType::from(Action::Number(4807, 1)),
-                self.number_action(&window),
+            GioActionType::from(Action::Number(4807, 1)),
+            self.number_action(&window),
         ));
         entries.push(Self::action_entry(
             GioActionType::from(Action::PickCatalogChange),
@@ -1587,11 +1587,18 @@ impl Controller {
                             Err(e) => eprintln!("{}", e),
                         }
                     });
+                    this.with_view_state_mut(|view_state| {
+                        if view_state.gallery().order() == Order::Number {
+                            view_state.gallery_mut().sort_by(Order::Number)
+                        }
+                    });
+
                     window.dismiss();
                     window.deselect_pictures();
                     this.set_last_action(&Action::Number(initial, increment));
                 }
-            })
+            }
+        )
     }
 
     fn pick_catalog_change_action(

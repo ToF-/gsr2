@@ -86,7 +86,9 @@ impl From<Action> for GioAction {
             Action::MoveTowards(direction) => Some(GioActionParameter::from(direction)),
             Action::NextSlide => None,
             Action::Nothing => None,
-            Action::Number(initial, increment) => Some(GioActionParameter::from((initial, increment))),
+            Action::Number(initial, increment) => {
+                Some(GioActionParameter::from((initial, increment)))
+            }
             Action::PickCatalogChange => None,
             Action::PickChange => None,
             Action::PickFindOption => None,
@@ -204,10 +206,10 @@ impl From<GioAction> for Action {
             "move-file" => Action::MoveFile,
             "move-towards" => Action::MoveTowards(Direction::from(gio_action.parameter().unwrap())),
             "nothing" => Action::Nothing,
-            "number" => { 
+            "number" => {
                 let u32_pair: (u32, u32) = <(u32, u32)>::from(gio_action.parameter().unwrap());
                 Action::Number(u32_pair.0, u32_pair.1)
-            },
+            }
             "pick-catalog-change" => Action::PickCatalogChange,
             "pick-change" => Action::PickChange,
             "pick-find-option" => Action::PickFindOption,

@@ -2,6 +2,7 @@
 ## Gallery Show in Rust
 
 ## Todo
+- [X] reorder the gallery by number after each renumbering if it's ordered by number (if not, change the numbers but do not sort again)
 - [X] change number entry to two numbers : initial and step, separated by a space, then number operates with an increment 
 - [X] change number in the change menu, set the number of the selected picture(s) to the (positive < 1000000) number entered, then an order by number is automatically made (available only if all pictures in the gallery have same folder)
 - [X] add a number attribute that allows for arbitrarily sorting pictures by number inside a same folder
